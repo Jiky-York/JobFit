@@ -1,0 +1,31 @@
+name: sync pages assets
+
+on:
+  push:
+    paths: ['.github/workflows/sync-pages.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch built assets
+        run: |
+          mkdir -p docs/assets
+          Q="?sharecode=GWY6P5C4HG"
+          B="https://jobfit-resume-53966.app-tencent.workbuddy.host"
+          curl -fsSL "$B/index.html$Q" -o docs/index.html
+          curl -fsSL "$B/standalone.html$Q" -o docs/standalone.html
+          curl -fsSL "$B/assets/index-ZialPaKo.js$Q" -o docs/assets/index-ZialPaKo.js
+          curl -fsSL "$B/assets/index-C2VPrcuP.css$Q" -o docs/assets/index-C2VPrcuP.css
+          touch docs/.nojekyll
+      - name: commit docs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs
+          git diff --staged --quiet || (git commit -m "chore: sync pages assets" && git push)
