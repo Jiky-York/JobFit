@@ -1,0 +1,19 @@
+{
+  "note": "判读演练样本，非真实流量、非灰度实证；只用于验证多样本汇总与判读矩阵的读法。",
+  "events": [
+    { "type": "profile_tag_viewed", "variantId": "v-demo-A", "tagCount": 3, "viewportMs": 0, "source": "jd", "ts": "2026-12-15T09:00:00.000Z" },
+
+    { "type": "profile_tag_viewed", "variantId": "v-demo-B", "tagCount": 3, "viewportMs": 5000, "source": "jd", "ts": "2026-12-15T09:01:00.000Z" },
+    { "type": "profile_tag_clicked", "variantId": "v-demo-B", "field": "job", "action": "expand", "ts": "2026-12-15T09:01:01.000Z" },
+    { "type": "profile_tag_clicked", "variantId": "v-demo-B", "field": "job", "action": "edit", "ts": "2026-12-15T09:01:02.000Z" },
+
+    { "type": "profile_tag_viewed", "variantId": "v-demo-C", "tagCount": 3, "viewportMs": 5000, "source": "manual", "ts": "2026-12-15T09:02:00.000Z" },
+    { "type": "profile_tag_clicked", "variantId": "v-demo-C", "field": "job", "action": "expand", "ts": "2026-12-15T09:02:01.000Z" },
+    { "type": "profile_tag_clicked", "variantId": "v-demo-C", "field": "job", "action": "edit", "ts": "2026-12-15T09:02:02.000Z" },
+    { "type": "profile_tag_corrected", "variantId": "v-demo-C", "field": "job", "from": "电商 · 岗位", "to": "后端开发", "tookMs": 900, "trigger": "inline", "ts": "2026-12-15T09:02:03.000Z" },
+
+    { "type": "profile_tag_viewed", "variantId": "v-demo-D", "tagCount": 3, "viewportMs": 1000, "source": "jd", "ts": "2026-12-15T09:03:00.000Z" },
+    { "type": "profile_tag_clicked", "variantId": "v-demo-D", "field": "industry", "action": "expand", "ts": "2026-12-15T09:03:01.000Z" },
+    { "type": "profile_tag_clicked", "variantId": "v-demo-D", "field": "stage", "action": "expand", "ts": "2026-12-15T09:03:02.000Z" }
+  ]
+}

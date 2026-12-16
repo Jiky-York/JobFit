@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>简历适配工作台 · 按 JD 改写，不编造</title>
+    <meta name="description" content="一份主档案 + N 个 JD 变体 + 不编造的 AI 改写 + 逐条采纳" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <script>
+      // 直接双击这个文件时页面脚本不会运行，给一句人话引导，别再留白屏
+      window.addEventListener('load', function () {
+        setTimeout(function () {
+          var root = document.getElementById('root');
+          if (!root || root.children.length) return;
+          root.innerHTML = '<div style="max-width:520px;margin:12vh auto;padding:28px 26px;border:1px solid #e3e8f0;border-radius:14px;background:#fff;box-shadow:0 10px 34px rgba(20,32,47,.08);font-family:-apple-system,\'PingFang SC\',sans-serif;color:#20304a">'
+            + '<div style="font-size:19px;font-weight:700;margin-bottom:10px">这份页面还没跑起来</div>'
+            + '<p style="font-size:13px;line-height:1.8;color:#5b6b83;margin:0 0 20px">直接打开这个文件看到的是空白，点下面的按钮用完整版就好，内容和数据都不会丢。</p>'
+            + '<a href="./standalone.html" style="display:inline-block;padding:10px 18px;border-radius:9px;background:#2c5cff;color:#fff;text-decoration:none;font-size:13px;font-weight:600">打开完整版</a>'
+            + '</div>';
+        }, 1200);
+      });
+    </script>
+  </body>
+</html>
