@@ -1,9 +1,11 @@
 // @vitest-environment jsdom
 import { describe, it, expect, afterEach, vi } from 'vitest';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const srcFile = (...parts: string[]) => resolve(process.cwd(), 'src', ...parts);
+// 验收清单必须随代码一起走，别再依赖仓库外的相对路径（CI 里不存在上层工作区）
+const DESIGN_DOC = resolve(process.cwd(), 'spec', '简历适配器_可借鉴功能设计文档.md');
 import { act, createElement, type ReactElement } from 'react';
 import { createRoot } from 'react-dom/client';
 import AiDrawer from './AiDrawer';
@@ -692,8 +694,16 @@ describe('反向清单 · 4 条验收勾选项', () => {
     expect(m.container.textContent).toContain('张明远');
   });
 
+  it('自检反例：验收文档必须随仓库走，不许再指回上层工作区', () => {
+    expect(existsSync(DESIGN_DOC)).toBe(true);
+    expect(DESIGN_DOC.startsWith(resolve(process.cwd(), 'spec'))).toBe(true);
+    // 拼出来，避免自检反例自己把禁用串写进源码造成自引用误判
+    const forbidden = `'../${'简历适配器_可借鉴功能设计文档'}.md'`;
+    expect(readFileSync(srcFile('editor', 'editor.test.ts'), 'utf8')).not.toContain(forbidden);
+  });
+
   it('判读矩阵与反向清单已写入最终设计文档（验收清单可勾）', () => {
-    const doc = readFileSync(resolve(process.cwd(), '../简历适配器_可借鉴功能设计文档.md'), 'utf8');
+    const doc = readFileSync(DESIGN_DOC, 'utf8');
     expect(doc).toContain('判读矩阵');
     expect(doc).toContain('profile_tag_viewed');
     expect(doc).toContain('profile_tag_corrected');
@@ -1275,7 +1285,7 @@ describe('多样本汇总 · 看板逐态与自检反例', () => {
   });
 
   it('演练脚本样本与设计文档判读矩阵同源可勾', () => {
-    const doc = readFileSync(resolve(process.cwd(), '../简历适配器_可借鉴功能设计文档.md'), 'utf8');
+    const doc = readFileSync(DESIGN_DOC, 'utf8');
     expect(doc).toContain('三指标判读矩阵');
     expect(doc).toContain('低修正 + 零停留');
     const script = readFileSync(resolve(process.cwd(), 'scripts', 'tag-report.ts'), 'utf8');
